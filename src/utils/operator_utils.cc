@@ -9,8 +9,36 @@ Shape infer_broadcast(const Shape &A, const Shape &B) {
     // TODO：对 A 和 B 进行双向广播，返回广播后的形状。
     // REF: https://github.com/onnx/onnx/blob/main/docs/Broadcasting.md
     // =================================== 作业 ===================================
+    int rankA = A.size();
+    int rankB = B.size();
+    int maxrank = std::max(rankA, rankB);
+    vector<int> alignedA, alignedB;
+
+    for(int i=0;i<maxrank-rankA;++i){
+        alignedA.push_back(1);
+    }
+    for(auto &dim : A){
+        alignedA.push_back(dim);
+    }
+
+    for(int i=0;i<maxrank-rankB;++i){
+        alignedB.push_back(1);
+    }
+    for(auto &dim : B){
+        alignedB.push_back(dim);
+    }
+
+    int dim = alignedA.size();
+    Shape outputshape;
+    for(int i=0;i<dim;++i){
+        int dimA = alignedA[dim - i - 1];
+        int dimB = alignedB[dim - i - 1];
+
+        _IT_ASSERT_2((dimA == dimB || dimA == 1 || dimB == 1), "Dimension does not meet broadcast requirements");
+        outputshape.insert(outputshape.begin(), std::max(dimA, dimB));
+    }
     
-    return {};
+    return outputshape;
 }
 
 int get_real_axis(const int &axis, const int &rank) {

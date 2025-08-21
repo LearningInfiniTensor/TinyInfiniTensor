@@ -2,7 +2,6 @@
 #include "core/blob.h"
 #include "core/kernel.h"
 #include "core/graph.h"
-#include "core/kernel.h"
 #include <chrono>
 #include <cstring>
 #include <memory>
