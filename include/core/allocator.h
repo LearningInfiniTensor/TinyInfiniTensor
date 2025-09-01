@@ -28,6 +28,8 @@ namespace infini {
     // HINT: 可以使用一个 map 来存储 free block，key 为 block 的起始/结尾地址，value 为 block 的大小
     // =================================== 作业 ===================================
 
+    map<size_t, size_t> free_blocks; // added
+
   public:
     Allocator(Runtime runtime);
 
